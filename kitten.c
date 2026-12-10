@@ -4,7 +4,7 @@
 #define BUFFER_SIZE 128 * 1024
 
 int copy_stream(FILE *input, const char *name) {
-  static char buffer[BUFFER_SIZE];
+  static unsigned char buffer[BUFFER_SIZE];
   for (;;) {
     size_t bytes_read = fread(buffer, 1, sizeof(buffer), input);
     if (bytes_read > 0) {
@@ -47,7 +47,7 @@ int main(int argc, char *argv[]) {
       return 1;
     }
     if (result != 0) {
-      return result;
+     return result; 
     }
   }
   if (fflush(stdout) != 0) {
