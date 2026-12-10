@@ -42,7 +42,10 @@ int main(int argc, char *argv[]) {
       return 1;
     }
     int result = copy_stream(file, filename);
-    fclose(file);
+    if(fclose(file) == EOF){
+      fprintf(stderr, "kitten: Error closing %s \n", filename);
+      return 1;
+    }
     if (result != 0) {
       return result;
     }
