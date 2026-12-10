@@ -23,3 +23,26 @@ int copy_stream(FILE *input, const char *name) {
     }
   }
 }
+int main(int argc, char *argv[]) {
+  if (argc == 1) {
+    return copy_stream(stdin, "stdin");
+  }
+  for (int i = 1; i < argc; i++) {
+    const char *filename = argv[i];
+    FILE *file = fopen(filename, "rb");
+    if (!file) {
+      fprintf(stderr, "kitten: Error opening %s \n", filename);
+      return 1;
+    }
+    int result = copy_stream(file, filename);
+    fclose(file);
+    if (result != 0) {
+      return result;
+    }
+  }
+  if (fflush(stdout) != 0) {
+    fprintf(stderr, "kitten: Error flushing stdout \n");
+    return 2;
+  }
+  return 0;
+}
