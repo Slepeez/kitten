@@ -1,13 +1,17 @@
 # kitten
 
-A simple recreation of the Unix `cat` command, written in C. It can copy one or more files to standard output and read from standard input. It does not currently support command-line flags.
+A simple recreation of the Unix `cat` command, written in C. It copies one or more files to standard output, in order, without adding separators. If no filenames are given, it copies standard input instead.
 
-This is a personal study project, not professional software and not a replacement for the `cat` command people already use.
+There is no option parsing: every command-line argument is treated as a filename. In particular, `-` is not a special name for standard input.
+
+This is a personal study project. It is not professional software and is not intended to replace the `cat` command people already use.
 
 ## Requirements
 
 - GCC
 - Make
+
+The examples that compare output also use `diff`.
 
 ## Build
 
@@ -21,53 +25,42 @@ This creates the `kitten` executable in the project directory.
 
 ## Try it
 
-Create a couple of sample files and print one:
+Create sample files and an expected result:
 
 ```sh
 printf 'Hello from kitten!\n' > test-input.txt
 printf 'This is another file.\n' > test-input-2.txt
+printf 'Hello from kitten!\nThis is another file.\n' > test-expected.txt
 
 ./kitten test-input.txt
 ```
 
-Print multiple files in order:
+Print multiple files in order, then compare the result:
 
 ```sh
-./kitten test-input.txt test-input-2.txt
+./kitten test-input.txt test-input-2.txt | diff -u test-expected.txt -
 ```
 
-Read from standard input:
+With no filenames, read from standard input:
 
 ```sh
-printf 'Hello from standard input!\n' | ./kitten
+./kitten < test-input.txt | diff -u test-input.txt -
 ```
 
-Use `-` to read standard input between files:
-
-```sh
-./kitten test-input.txt - test-input-2.txt < test-input.txt
-```
-
-Compare the output with the original file:
-
-```sh
-./kitten test-input.txt | diff -u test-input.txt -
-```
-
-If there is no difference, `diff` produces no output.
+If a comparison succeeds, `diff` produces no output and exits successfully.
 
 Remove the executable and sample files when finished:
 
 ```sh
 make clean
-rm -f test-input.txt test-input-2.txt
+rm -f test-input.txt test-input-2.txt test-expected.txt
 ```
 
 ## Roadmap
 
-1. Add classic Unix-era options first, starting with `-u` for unbuffered output (currently enabled by default).
-2. Consider other options from a chosen historical Unix baseline, such as line numbering where applicable.
-3. Consider GNU-specific options later; full GNU `cat` compatibility is not a current goal.
+1. Choose a Unix/BSD-era `cat` baseline and implement its options first.
+2. Consider options from other Unix/BSD variants after that.
+3. Only later, consider GNU `cat` options. GNU flags are not a current goal, and full GNU compatibility is not promised.
 
 ## License
 
