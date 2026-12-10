@@ -1,0 +1,23 @@
+# Executable
+/kitten
+
+# Compiled files
+*.o
+*.a
+*.so
+
+# Sample files created by the README tests
+test-input.txt
+test-input-2.txt
+
+# Core dumps
+core
+core.*
+
+# Editor temporary files
+*~
+*.swp
+*.swo
+
+# OS files
+.DS_Store
