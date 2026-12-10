@@ -30,7 +30,10 @@ int main(int argc, char *argv[]) {
   for (int i = 1; i < argc; i++) {
     const char *filename = argv[i];
     if (strcmp(filename, "-") == 0) {
-      copy_stream(stdin, "stdin");
+      int result = copy_stream(stdin, "stdin");
+      if (result != 0) {
+        return result;
+      }
       continue;
     }
     FILE *file = fopen(filename, "rb");
