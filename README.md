@@ -1,17 +1,15 @@
 # kitten
 
-A simple recreation of the Unix `cat` command, written in C. It copies one or more files to standard output, in order, without adding separators. If no filenames are given, it copies standard input instead.
+A simple recreation of the Unix `cat` command, written in C. It copies one or more files to standard output. With no file arguments, it reads from standard input. The special file operand `-` also reads from standard input, including when it appears between file names.
 
-There is no option parsing: every command-line argument is treated as a filename. In particular, `-` is not a special name for standard input.
+The program does not currently implement command-line options. Arguments other than the special operand `-` are treated as file names.
 
-This is a personal study project. It is not professional software and is not intended to replace the `cat` command people already use.
+This is a personal study project, not professional software and not intended to replace the `cat` command people already use.
 
 ## Requirements
 
 - GCC
 - Make
-
-The examples that compare output also use `diff`.
 
 ## Build
 
@@ -23,44 +21,40 @@ make
 
 This creates the `kitten` executable in the project directory.
 
-## Try it
+## Test it
 
-Create sample files and an expected result:
-
-```sh
-printf 'Hello from kitten!\n' > test-input.txt
-printf 'This is another file.\n' > test-input-2.txt
-printf 'Hello from kitten!\nThis is another file.\n' > test-expected.txt
-
-./kitten test-input.txt
-```
-
-Print multiple files in order, then compare the result:
+The following commands create sample files and compare the program's output with expected content. They use the standard `diff` utility:
 
 ```sh
-./kitten test-input.txt test-input-2.txt | diff -u test-expected.txt -
+printf 'First file\n' > test-input.txt
+printf 'Second file\n' > test-input-2.txt
+printf 'From standard input\n' > test-stdin.txt
+printf 'First file\nSecond file\n' > kitten-test-expected.txt
+
+# Copy one file.
+./kitten test-input.txt | diff -u test-input.txt -
+
+# Copy multiple files in order.
+./kitten test-input.txt test-input-2.txt | diff -u kitten-test-expected.txt -
+
+# With no file arguments, read from standard input.
+./kitten < test-stdin.txt | diff -u test-stdin.txt -
+
+# The special operand - reads standard input between the two files.
+printf 'First file\nFrom standard input\nSecond file\n' > kitten-test-expected.txt
+./kitten test-input.txt - test-input-2.txt < test-stdin.txt | diff -u kitten-test-expected.txt -
 ```
 
-With no filenames, read from standard input:
-
-```sh
-./kitten < test-input.txt | diff -u test-input.txt -
-```
-
-If a comparison succeeds, `diff` produces no output and exits successfully.
-
-Remove the executable and sample files when finished:
+Each comparison should produce no output when it succeeds. Remove the executable and sample files when finished:
 
 ```sh
 make clean
-rm -f test-input.txt test-input-2.txt test-expected.txt
+rm -f test-input.txt test-input-2.txt test-stdin.txt kitten-test-expected.txt
 ```
 
-## Roadmap
+## Possible future direction
 
-1. Choose a Unix/BSD-era `cat` baseline and implement its options first.
-2. Consider options from other Unix/BSD variants after that.
-3. Only later, consider GNU `cat` options. GNU flags are not a current goal, and full GNU compatibility is not promised.
+If command-line options are added, the first step would be to consider options from the Unix/BSD era and choose a historical baseline. GNU-specific options may be considered afterward. Supporting GNU `cat` options or full compatibility is not a current goal.
 
 ## License
 
