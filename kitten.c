@@ -29,6 +29,10 @@ int main(int argc, char *argv[]) {
   }
   for (int i = 1; i < argc; i++) {
     const char *filename = argv[i];
+    if (strcmp(filename, "-") == 0) {
+      copy_stream(stdin, "stdin");
+      continue;
+    }
     FILE *file = fopen(filename, "rb");
     if (!file) {
       fprintf(stderr, "kitten: Error opening %s \n", filename);
