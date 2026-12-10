@@ -9,6 +9,7 @@
 # Sample files created by the README tests
 test-input.txt
 test-input-2.txt
+test-expected.txt
 
 # Core dumps
 core
